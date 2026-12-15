@@ -1,5 +1,5 @@
 // Hidden Wonders | Offline game and official dossier builder
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +8,25 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Each chapter has a corresponding Chrome capture, in campaign order.
+const captures = ['01.jpg', '02.jpg', '03.jpg', '04.jpg'];
+// Do not mix old PNG previews with the four final JPEGs on a repeat build.
+for (const root of [here, out]) {
+  const directory = join(root, 'screenshots');
+  if (!existsSync(directory)) continue;
+  const extras = readdirSync(directory).filter(name => !captures.includes(name));
+  if (extras.length) throw new Error(`Unexpected files in ${directory}: ${extras.join(', ')}. Use a fresh directory.`);
+}
+for (const filename of captures) {
+  const shot = readFileSync(join(here, 'screenshots', filename));
+  if (shot.length > 256 * 1024) {
+    throw new Error(`${filename} exceeds the 256 KiB limit. Lower Chrome capture quality and recapture.`);
+  }
+  if (shot.length < 4 || shot.readUInt16BE(0) !== 0xffd8 || shot.readUInt16BE(shot.length - 2) !== 0xffd9) {
+    throw new Error(`Incomplete JPEG for Hidden Wonders: ${filename}. Run node test.mjs again.`);
+  }
+}
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
