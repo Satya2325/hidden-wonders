@@ -1,0 +1,8 @@
+out/
+*.jsonl
+*.tar.gz
+.env*
+.kit/
+.backup/
+.private/
+*.bundle

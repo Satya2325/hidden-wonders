@@ -1,0 +1,3 @@
+vendor/makefun-game.ts -text
+*.png binary
+*.jpg binary

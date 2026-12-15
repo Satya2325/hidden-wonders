@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Hidden Wonders</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#263354,#11152b 65%,#090c1e);color:#fff2d4;font:16px Georgia;text-align:center;height:100vh;display:grid;place-items:center}
+main{width:min(96vw,calc(200vh - 400px),1420px);min-width:580px}
+header,footer,section,nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+h1,h2{margin:0;font-weight:400}h1{font-size:32px;letter-spacing:-1px}h2{font-size:25px}
+header{border-bottom:1px solid #ffffff24;padding-bottom:12px}
+button,b,small,time{font:600 14px system-ui;letter-spacing:.6px}
+button{background:#ffffff09;color:inherit;border:1px solid #ffffff38;border-radius:24px;padding:10px 17px;cursor:pointer;transition:.2s}
+button:hover,button.active,#hint,#resume{background:#ffda8e;color:#211939}
+button:disabled{opacity:.45}nav{gap:7px}nav button{padding:8px;width:38px}
+small,span{color:#ffda8e}small{font-size:11px;letter-spacing:2px}
+section{padding:12px 0}b{color:#85f7d3}article{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+canvas{width:100%;border-radius:15px;outline:2px solid #e4bd78;box-shadow:0 10px 28px #0006;cursor:crosshair}
+footer{padding-top:14px;color:#c2cbe2}dialog{background:#19223c;color:inherit;border:1px solid #d9b470;border-radius:20px;padding:36px}dialog::backdrop{background:#050818cc;backdrop-filter:blur(9px)}
+</style>
+<main>
+<header><h1><span>✧</span> Hidden Wonders</h1><nav></nav><div><button id="sound">Sound on</button> <button id="pause">Ⅱ Pause</button></div></header>
+<section><h2 id="scene"></h2><b id="left"></b><time></time></section>
+<article><canvas aria-label="Original"></canvas><canvas aria-label="Altered"></canvas></article>
+<footer><small id="points"></small>Spot changes on either side · −15 for a miss · P to pause<button id="hint">✧ Hint</button></footer>
+</main>
+<dialog><h2></h2><p></p><button id="resume"></button></dialog>
+<script src="play.js"></script></html>
